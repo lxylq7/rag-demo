@@ -1,8 +1,11 @@
 """
 基于streamlit完成web网页上传服务
 """
+import time
+
 import streamlit as st
 from openai.types import upload
+from knowledge_base import KnowledgeBaseService
 
 #添加网页标题
 st.title("知识库更新服务")
@@ -11,6 +14,9 @@ uploader_file = st.file_uploader(
     type=["txt"],
     accept_multiple_files=False,   #false表示仅接受一个文件上传
 )
+#session_state就是一个信息
+if "service" not in st.session_state:
+    st.session_state["service"] = KnowledgeBaseService()
 if uploader_file is not None:
     # 提取文件信息
     file_name = uploader_file.name
@@ -21,5 +27,8 @@ if uploader_file is not None:
     st.write(f"格式:{file_type} | 大小:{file_size:.2f} KB")
 
     text = uploader_file.getvalue().decode("utf-8")
-    st.write(text)
 
+    with st.spinner("载入知识库中。。。"): #在spinner内的代码执行过程中 会有一个个转圈动画
+        time.sleep(1)
+        result = st.session_state["service"].upload_by_str(text, file_name)
+        st.write(result)
