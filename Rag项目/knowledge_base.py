@@ -79,7 +79,6 @@ class KnowledgeBaseService(object):
         return "[成功]内容已经成功载入向量库"
 
 if __name__ == "__main__":
-
     service = KnowledgeBaseService()
     r = service.upload_by_str("周杰伦","testfile")
     print(r)

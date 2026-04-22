@@ -2,11 +2,9 @@
 基于streamlit完成web网页上传服务
 """
 import time
-
 import streamlit as st
 from openai.types import upload
 from knowledge_base import KnowledgeBaseService
-
 #添加网页标题
 st.title("知识库更新服务")
 uploader_file = st.file_uploader(
